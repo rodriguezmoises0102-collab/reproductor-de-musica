@@ -1,0 +1,39 @@
+---
+const song = Astro.props.song;
+---
+
+<div
+    id={song._id} class="bg-[#111d2b] flex items-center gap-4 px-6 py-3 rounded-xl hover:bg-[#1a2c3f] cursor-pointer"
+>
+    <div class="w-12 text-blue-400 font-medium">01</div>
+
+    <div class="flex-1 flex items-center gap-4">
+        <img
+            src={song.album.image.url}
+            alt=""
+            class="w-12 h-12 rounded-md object-cover"
+        />
+
+        <div class="flex flex-col">
+            <div class="text-white font-semibold">
+                {song.title}
+            </div>
+            <div class="text-gray-400 text-sm">{song.author.name}</div>
+        </div>
+    </div>
+
+    <div class="flex-1 text-gray-400">Synths & Soul</div>
+
+    <div class="w-28 text-gray-400">Oct 2023</div>
+
+    <div class="w-10 text-gray-400 text-right">3:42</div>
+</div>
+
+<script define:vars={{ song }}>
+    document.getElementById(song._id).addEventListener("click", () => {
+        const event = new CustomEvent("playSong", {
+            detail: { song },
+        });
+        window.dispatchEvent(event);
+    });
+</script>

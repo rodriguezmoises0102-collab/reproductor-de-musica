@@ -1,62 +1,154 @@
 ---
 import Welcome from "../components/Welcome.astro";
 import Layout from "../layouts/Layout.astro";
+import Musica from "../components/Musica.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const response = await fetch("https://api.institutoalfa.org/api/songs");
+const { songs } = await response.json();
 ---
 
 <Layout>
-	<section>
-		<div>
-			<div>
-				<p>Sound Library</p>
-				<p>
-					curated rhythms for your digital journey.Explore your latest
-					additions and favorites.
-				</p>
+	<section class="">
+		<div class="bg-[#05111d] flex justify-between items-start px-8 py-10">
+			<div class="flex flex-col gap-2">
+				<div class=" py-10">
+					<p class="text-purple-600 text-5xl font-bold">Sound Library</p>
+					<p class="text-gray-400 text-lg max-w-2xl">Curated rhythms for your digital journey. Explore your
+					latest additions and <br> favorites.</p>
+				</div>
+			</div>
+
+			<div class="flex gap-6 text-gray-400">
+				<div class="cursor-pointer hover:text-white text-xl">🔔</div>
+				<div class="cursor-pointer hover:text-white text-xl">⚙️</div>
 			</div>
 		</div>
-		<div>
-			<div>
-				<div>
-					icon
-					<p>title</p>
-					<p>album</p>
-					<p>release</p>
-					icom
-				</div>
+	</section>
+	<section>
+		<div class="bg-[#05111d] p-6 flex flex-col gap-1">
+			<div
+				class="flex items-center gap-4 px-6 py-2 text-gray-500 text-xs font-bold border-b border-gray-800 mb-2"
+			>
+				<div class="w-10">#</div>
+				<div class="flex-1">TITLE</div>
+				<div class="flex-1">ALBUM</div>
+				<div class="w-28">RELEASE</div>
+				<div class="w-10 text-right">🕒</div>
 			</div>
-			<div>
-				<div>
-					icon
-					<img src="" alt="" />
-					<div>
-						<p>midnight pulse</p>
-						<p>neon archway</p>
-					</div>
-					<p>synths y soul</p>
-					<p>octubre 23</p>
-					<p>3:42</p>
-				</div>
-			</div>
-			<div>
-				<div>
-					<p>02
-					<img src="" alt="">
-					</p>
-					<div>
-						<p>velvet horizon</p>
-						<p>the echoists</p>
-						<p>beyond</p>
-						<p>silence</p>
-						<p>sep 2023</p>
-						<p>4:45</p>
+
+			<div
+				class="bg-[#111d2b] flex items-center gap-4 px-6 py-3 rounded-xl hover:bg-[#1a2c3f] cursor-pointer"
+			>
+				<div class="w-12 text-blue-400 font-medium">01</div>
+
+				<div class="flex-1 flex items-center gap-4">
+					<img
+						src="/principal.png"
+						alt="Midnight Pulse"
+						class="w-12 h-12 rounded-md object-cover"
+					/>
+
+					<div class="flex flex-col">
+						<div class="text-white font-semibold">
+							Midnight Pulse
+						</div>
+						<div class="text-gray-400 text-sm">Neon Archway</div>
 					</div>
 				</div>
+
+				<div class="flex-1 text-gray-400">Synths & Soul</div>
+
+				<div class="w-28 text-gray-400">Oct 2023</div>
+
+				<div class="w-10 text-gray-400 text-right">3:42</div>
 			</div>
-			<div></div>
-			<div></div>
+
+			<div
+				class="flex items-center gap-4 px-6 py-3 rounded-xl hover:bg-[#111d2b] cursor-pointer"
+			>
+				<div class="w-12 text-gray-500">02</div>
+
+				<div class="flex-1 flex items-center gap-4">
+					<img
+						src="/principal1.png"
+						alt="Velvet Horizon"
+						class="w-12 h-12 rounded-md object-cover"
+					/>
+
+					<div class="flex flex-col">
+						<div class="text-white font-semibold">
+							Velvet Horizon
+						</div>
+						<div class="text-gray-400 text-sm">The Echoists</div>
+					</div>
+				</div>
+
+				<div class="flex-1 text-gray-500">Beyond Silence</div>
+
+				<div class="w-28 text-gray-500">Sep 2023</div>
+
+				<div class="w-10 text-gray-500 text-right">4:15</div>
+			</div>
+
+			<div
+				class="flex items-center gap-4 px-6 py-3 rounded-xl hover:bg-[#111d2b] cursor-pointer"
+			>
+				<div class="w-12 text-gray-500">03</div>
+
+				<div class="flex-1 flex items-center gap-4">
+					<img
+						src="/principal2.png"
+						alt="Circuit Break"
+						class="w-12 h-12 rounded-md object-cover"
+					/>
+
+					<div class="flex flex-col">
+						<div class="text-white font-semibold">
+							Circuit Break
+						</div>
+						<div class="text-gray-400 text-sm">Analog Theory</div>
+					</div>
+				</div>
+
+				<div class="flex-1 text-gray-500">Voltage Drops</div>
+
+				<div class="w-28 text-gray-500">Aug 2023</div>
+
+				<div class="w-10 text-gray-500 text-right">2:58</div>
+			</div>
+
+			<div
+				class="flex items-center gap-4 px-6 py-3 rounded-xl hover:bg-[#111d2b] cursor-pointer"
+			>
+				<div class="w-12 text-gray-500">04</div>
+
+				<div class="flex-1 flex items-center gap-4">
+					<img
+						src="/principal3.png"
+						alt="Static Rain"
+						class="w-12 h-12 rounded-md object-cover"
+					/>
+
+					<div class="flex flex-col">
+						<div class="text-white font-semibold">Static Rain</div>
+						<div class="text-gray-400 text-sm">Rainmaker</div>
+					</div>
+				</div>
+
+				<div class="flex-1 text-gray-500">Petrichor</div>
+
+				<div class="w-28 text-gray-500">Jul 2023</div>
+
+				<div class="w-10 text-gray-500 text-right">5:20</div>
+			</div>
+
+			<div class="">
+					{
+						songs.map((song) => {
+							return <Musica song={song} />;
+						})
+					}
+				</div>
 		</div>
 	</section>
 </Layout>
